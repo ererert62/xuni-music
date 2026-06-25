@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Xu Ni Music</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(6px, 2vw, 16px);
+      transition: background 1.5s ease;
+    }
+
+    .card {
+      position: relative; /* Чтобы ноты позиционировались строго внутри карты */
+      width: 100%;
+      max-width: 960px;
+      max-height: 100%;
+      background: rgba(1, 21, 23, 0.7); /* ЦВЕТ КОРПУСА ПЛЕЕРА */
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: clamp(14px, 3vw, 24px);
+      overflow: hidden;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 1.5s ease;
+    }
+
+    /* АНИМАЦИЯ ЧЕТКИХ ГОЛУБЫХ И ЖЕЛТЫХ НОТ (ПРОЗРАЧНОСТЬ 0.4, ПОВЕРХ ПЛАШЕК, ПОЗАДИ ТЕКСТА) */
+    .particles {
+      position: absolute;
+      inset: 0;
+      z-index: 2; /* Летит ПОВЕРХ плашек (у которых z-index: 1) */
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: inherit;
+    }
+
+    .particles span {
+      position: absolute;
+      bottom: -30px;
+      font-size: 1rem;
+      animation: floatUp linear infinite;
+    }
+
+    /* Голубые ноты */
+    .particles span.blue {
+      color: #38bdf8 !important; /* Прозрачность строго 0.4 */
+    }
+
+    /* Желтые ноты */
+    .particles span.yellow {
+      color: #f59e0b !important; /* Прозрачность строго 0.4 */
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0; }
+      10% { opacity: 0.4; } 
+      90% { opacity: 0.4; }
+      100% { transform: translateY(-750px) rotate(360deg) scale(1.1); opacity: 0; }
+    }
+
+    /* 24 маленьких и четких ноты */
+    .particles span:nth-child(1) { left: 4%; animation-duration: 14s; font-size: 0.8rem; animation-delay: 0s; }
+    .particles span:nth-child(2) { left: 12%; animation-duration: 19s; font-size: 0.6rem; animation-delay: 3s; }
+    .particles span:nth-child(3) { left: 20%; animation-duration: 16s; font-size: 1.1rem; animation-delay: 1s; }
+    .particles span:nth-child(4) { left: 28%; animation-duration: 22s; font-size: 0.7rem; animation-delay: 5s; }
+    .particles span:nth-child(5) { left: 36%; animation-duration: 15s; font-size: 0.9rem; animation-delay: 2s; }
+    .particles span:nth-child(6) { left: 44%; animation-duration: 18s; font-size: 1.2rem; animation-delay: 4s; }
+    .particles span:nth-child(7) { left: 52%; animation-duration: 21s; font-size: 0.7rem; animation-delay: 8s; }
+    .particles span:nth-child(8) { left: 60%; animation-duration: 17s; font-size: 1.0rem; animation-delay: 6s; }
+    .particles span:nth-child(9) { left: 68%; animation-duration: 20s; font-size: 0.8rem; animation-delay: 3s; }
+    .particles span:nth-child(10) { left: 76%; animation-duration: 18s; font-size: 1.1rem; animation-delay: 5s; }
+    .particles span:nth-child(11) { left: 84%; animation-duration: 23s; font-size: 0.9rem; animation-delay: 1s; }
+    .particles span:nth-child(12) { left: 92%; animation-duration: 25s; font-size: 0.6rem; animation-delay: 7s; }
+    
+    .particles span:nth-child(13) { left: 8%; animation-duration: 17s; font-size: 0.7rem; animation-delay: 11s; }
+    .particles span:nth-child(14) { left: 16%; animation-duration: 23s; font-size: 1.0rem; animation-delay: 14s; }
+    .particles span:nth-child(15) { left: 24%; animation-duration: 15s; font-size: 0.8rem; animation-delay: 9s; }
+    .particles span:nth-child(16) { left: 32%; animation-duration: 21s; font-size: 1.1rem; animation-delay: 13s; }
+    .particles span:nth-child(17) { left: 40%; animation-duration: 19s; font-size: 0.6rem; animation-delay: 10s; }
+    .particles span:nth-child(18) { left: 48%; animation-duration: 25s; font-size: 1.2rem; animation-delay: 15s; }
+    .particles span:nth-child(19) { left: 56%; animation-duration: 16s; font-size: 0.8rem; animation-delay: 12s; }
+    .particles span:nth-child(20) { left: 64%; animation-duration: 22s; font-size: 1.0rem; animation-delay: 16s; }
+    .particles span:nth-child(21) { left: 72%; animation-duration: 18s; font-size: 0.7rem; animation-delay: 11s; }
+    .particles span:nth-child(22) { left: 80%; animation-duration: 24s; font-size: 1.1rem; animation-delay: 14s; }
+    .particles span:nth-child(23) { left: 88%; animation-duration: 20s; font-size: 0.9rem; animation-delay: 12s; }
+    .particles span:nth-child(24) { left: 96%; animation-duration: 26s; font-size: 0.6rem; animation-delay: 15s; }
+
+    .header {
+      position: relative;
+      z-index: 3; /* Поверх частиц */
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: clamp(10px, 2vw, 18px) clamp(12px, 3vw, 24px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      flex-shrink: 0;
+    }
+
+    /* ЧИСТОЕ ЛОГОТИП-ИЗОБРАЖЕНИЕ БЕЗ РАМОК И СЕРЫХ КВАДРАТОВ */
+    .header-icon {
+      width: clamp(32px, 8vw, 42px);
+      height: clamp(32px, 8vw, 42px);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .header-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .header-text h1 { font-size: clamp(0.9rem, 2.5vw, 1.15rem); font-weight: 700; color: #fff; }
+    .header-text p { font-size: clamp(0.6rem, 1.5vw, 0.72rem); color: #94a3b8; margin-top: 1px; }
+
+    .body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding: clamp(10px, 2vw, 20px);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* ОРИГИНАЛЬНАЯ СЕТКА ПК/ПЛАНШЕТОВ - БОЛЬШЕ НЕ РАСТЯГИВАЕТСЯ */
+    @media (min-width: 768px) {
+      .body { grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: start; }
+      .list-col {
+        height: 100%;
+        max-height: 520px !important; /* Подстроено под квадратный плеер */
+      }
+    }
+
+    .player-col {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    /* ИСПРАВЛЕНО НА СТРОГИЙ КВАДРАТ 1:1 */
+    .player-frame {
+      position: relative;
+      z-index: 3; /* Поверх нот (ноты уходят под окно видео) */
+      width: 100%;
+      aspect-ratio: 1 / 1; /* ТЕПЕРЬ СТРОГО 1:1 НА ВСЕХ УСТРОЙСТВАХ */
+      border-radius: clamp(10px, 2vw, 16px);
+      overflow: hidden;
+      background: #000;
+      border: 2px solid rgba(255,255,255,0.06);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+      flex-shrink: 0;
+    }
+
+    /* ПРЕДОТВРАЩАЕТ ПЕРЕПОЛНЕНИЕ НА ТЕЛЕФОНАХ */
+    @media (max-width: 767px) {
+      .player-frame {
+        max-width: 65vw; /* Уменьшаем ширину (и высоту), чтобы влез плейлист */
+        margin: 0 auto;  /* Центрируем */
+      }
+    }
+
+    .player-frame video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* Квадратное видео без полос */
+      cursor: pointer;
+    }
+
+    .controls-row {
+      position: relative;
+      z-index: 3; /* Поверх нот */
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      height: 4px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 2px;
+      cursor: pointer;
+      position: relative;
+      -webkit-user-select: none;
+      user-select: none;
+      transition: height 0.1s;
+    }
+
+    .progress-wrap:active { height: 8px; }
+
+    .progress-fill {
+      height: 100%;
+      background: #f59e0b !important; 
+      border-radius: 2px;
+      width: 0%;
+      transition: width 0.1s linear;
+      position: relative;
+    }
+
+    .progress-fill::after {
+      content: '';
+      position: absolute;
+      right: -5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 10px;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0;
+      box-shadow: 0 0 6px rgba(0,0,0,0.4);
+      transition: opacity 0.15s;
+    }
+
+    .progress-wrap:active .progress-fill::after { opacity: 1; }
+
+    .time-label {
+      font-size: clamp(0.55rem, 1.5vw, 0.65rem);
+      color: #64748b;
+      white-space: nowrap;
+      min-width: 32px;
+      text-align: center;
+    }
+
+    .vol-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .vol-icon {
+      font-size: clamp(12px, 2.5vw, 16px);
+      color: #94a3b8;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .vol-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: clamp(40px, 12vw, 80px);
+      height: 3px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 2px;
+      outline: none;
+      flex-shrink: 0;
+    }
+
+    .vol-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      background: #f59e0b !important;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .now-bar {
+      position: relative;
+      z-index: 3; /* Поверх нот */
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .now-bar .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #f59e0b !important;
+      flex-shrink: 0;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.4); }
+      50% { box-shadow: 0 0 0 4px rgba(245,158,11,0); }
+    }
+
+    .info { flex: 1; min-width: 0; }
+
+    .now-label {
+      font-size: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #f59e0b !important;
+      font-weight: 600;
+    }
+
+    .now-title {
+      font-size: clamp(0.75rem, 2vw, 0.88rem);
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .now-ch {
+      font-size: clamp(0.6rem, 1.5vw, 0.7rem);
+      color: #94a3b8;
+      margin-top: 1px;
+    }
+
+    .nav-btns { display: flex; gap: 6px; flex-shrink: 0; align-items: center; }
+
+    .nav-btn {
+      width: clamp(28px, 7vw, 36px);
+      height: clamp(28px, 7vw, 36px);
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04);
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: clamp(10px, 2vw, 14px);
+      transition: all 0.15s;
+    }
+
+    .nav-btn:hover { background: rgba(255,255,255,0.08); }
+    .nav-btn:active { transform: scale(0.92); }
+    
+    .nav-btn.play-btn {
+      background: rgba(255,255,255,0.1);
+      font-size: clamp(12px, 2.5vw, 16px);
+    }
+
+    .nav-btn.shuffle-active {
+      color: #f59e0b !important;
+      background: rgba(255, 255, 255, 0.08) !important;
+      border-color: rgba(245, 158, 11, 0.4) !important;
+    }
+
+    .list-col {
+      position: relative;
+      z-index: 1; /* Под нотами */
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: clamp(10px, 2vw, 16px);
+      background: rgba(15, 23, 42, 0.5);
+      overflow: hidden;
+      min-height: 0;
+      max-height: 400px; /* Вернули оригинальную высоту для ПК */
+      transition: border-color 1.5s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+      width: 100%;
+    }
+
+    /* Высота плейлиста только на телефонах */
+    @media (max-width: 767px) {
+      .list-col { 
+        flex: 1; 
+        max-height: 40vh; /* Ограничиваем высоту плейлиста, чтобы все влезло на экранах телефонов */
+        min-height: 180px;
+        margin-top: 12px;
+      }
+    }
+
+    .list-head {
+      position: relative;
+      z-index: 4; /* Поверх нот */
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(8px, 2vw, 12px) clamp(8px, 2vw, 14px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      background: rgba(15, 23, 20, 0.8) !important; /* Угольно-зеленая плашка */
+      flex-shrink: 0;
+    }
+
+    .list-head h2 {
+      font-size: clamp(0.7rem, 1.8vw, 0.8rem);
+      font-weight: 600;
+      color: #f59e0b !important; 
+    }
+
+    .count {
+      font-size: clamp(0.55rem, 1.3vw, 0.65rem);
+      color: #64748b;
+      background: rgba(255,255,255,0.05);
+      padding: 2px 8px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .tracks {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px;
+      min-height: 0;
+    }
+
+    .tracks::-webkit-scrollbar { width: 3px; }
+    .tracks::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 2px; }
+
+    /* УГОЛЬНО-ЗЕЛЕНЫЕ ПЛАШКИ ПЕСЕН С ОБЪЕМОМ */
+    .trk {
+      position: relative;
+      z-index: 1; /* Под нотами */
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: clamp(6px, 1.5vw, 10px) 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: rgba(15, 23, 20, 0.8) !important; /* ЦВЕТ ПЛАШЕК */
+      border: 1px solid rgba(255,255,255,0.03); 
+      margin-bottom: 4px; 
+      box-shadow: 0 2px 5px rgba(0,0,0,0.25); 
+    }
+
+    .trk:active { transform: scale(0.98); }
+    .trk:hover { background: rgba(255,255,255,0.04); }
+
+    .trk.on {
+      background: rgba(245, 158, 11, 0.1) !important;
+      border-color: rgba(245, 158, 11, 0.3) !important;
+    }
+
+    .trk-num {
+      position: relative;
+      z-index: 4; /* Поверх нот */
+      font-size: clamp(0.6rem, 1.5vw, 0.75rem);
+      color: #64748b;
+      width: 18px;
+      text-align: center;
+      flex-shrink: 0;
+      font-weight: 500;
+    }
+
+    .trk.on .trk-num { color: var(--accent, #f59e0b); font-weight: 600; }
+
+    .trk-body { 
+      position: relative;
+      z-index: 4; /* Поверх нот */
+      flex: 1; 
+      min-width: 0; 
+    }
+
+    .trk-name {
+      font-size: clamp(0.65rem, 1.7vw, 0.8rem);
+      font-weight: 500;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .trk.on .trk-name { color: var(--accent, #f59e0b); }
+
+    .trk-ch {
+      font-size: clamp(0.55rem, 1.3vw, 0.65rem);
+      color: #64748b;
+      margin-top: 1px;
+    }
+    
+    .trk-dur {
+      position: relative;
+      z-index: 4; /* Поверх нот */
+      font-size: clamp(0.55rem, 1.3vw, 0.65rem);
+      color: #64748b;
+    }
+
+    .eq span { 
+      background: #f59e0b !important; 
+    }
+
+    .sp { 
+      border-top-color: #f59e0b !important; 
+    }
+
+    .gradient-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -3;
+      transition: background 1.5s ease;
+    }
+
+    /* ЭКРАН ЗАСТАВКИ (SPLASH SCREEN) С ЛОГОТИПОМ (ЧИСТЫЙ PNG БЕЗ СЕРЫХ РАМОК И КВАДРАТОВ) */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background: #0f172a;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease;
+    }
+
+    #splash-screen.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #splash-logo {
+      width: clamp(300px, 30vw, 500px);
+      height: auto;
+      animation: pulse-logo 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse-logo {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(245, 158, 11, 0.4)); }
+      50% { transform: scale(1.05); filter: drop-shadow(0 0 30px rgba(245, 158, 11, 0.7)); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Экран заставки (Splash Screen) -->
+<div id="splash-screen">
+  <img id="splash-logo" src="https://huggingface.co/datasets/Daddia/xuni-music/resolve/main/xunilogo.png" alt="Splash Logo">
+</div>
+
+<div class="gradient-overlay" id="gradient"></div>
+
+<div class="card">
+
+  <!-- ЛЕТАЮЩИЕ ТЕКСТОВЫЕ НОТЫ (ОПАСНОСТЬ 0.4, СИНИЕ И ЖЕЛТЫЕ) -->
+  <div class="particles">
+    <span class="blue">&#9835;</span><span class="yellow">&#9834;</span><span class="blue">&#9833;</span><span class="yellow">&#9836;</span>
+    <span class="blue">&#9834;</span><span class="yellow">&#9835;</span><span class="blue">&#9833;</span><span class="yellow">&#9834;</span>
+    <span class="blue">&#9836;</span><span class="yellow">&#9835;</span><span class="blue">&#9834;</span><span class="yellow">&#9833;</span>
+    <span class="blue">&#9833;</span><span class="yellow">&#9836;</span><span class="blue">&#9835;</span><span class="yellow">&#9834;</span>
+    <span class="blue">&#9834;</span><span class="yellow">&#9833;</span><span class="blue">&#9836;</span><span class="yellow">&#9835;</span>
+    <span class="blue">&#9835;</span><span class="yellow">&#9834;</span><span class="blue">&#9833;</span><span class="yellow">&#9836;</span>
+  </div>
+
+  <div class="header">
+    <div class="header-icon">
+      <img src="https://huggingface.co/datasets/Daddia/xuni-music/resolve/main/xunilogo.png" alt="Logo">
+    </div>
+    <div class="header-text">
+      <h1>Xu Ni Music</h1>
+      <p>Мой плейлист</p>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="player-col">
+
+      <div class="player-frame">
+        <video id="player" playsinline onclick="togglePlay()"></video>
+        <video id="preloader" preload="auto" muted style="display:none;"></video>
+      </div>
+
+      <div class="controls-row">
+        <span class="time-label" id="curTime">0:00</span>
+        <div class="progress-wrap" id="progressBar" onclick="seek(event)" ontouchstart="seek(event)">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="time-label" id="durTime">0:00</span>
+      </div>
+
+      <div class="controls-row" style="margin-top:4px">
+        <div class="nav-btns">
+          <div class="nav-btn" id="shuffleBtn" onclick="toggleShuffle()">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+          </div>
+          
+          <div class="nav-btn" onclick="prevTrack()">&#9664;</div>
+          <div class="nav-btn play-btn" id="playBtn" onclick="togglePlay()">&#9654;</div>
+          <div class="nav-btn" onclick="nextTrack()">&#9654;</div>
+        </div>
+        <div style="flex:1"></div>
+        <div class="vol-wrap">
+          <span class="vol-icon" onclick="toggleMute()">&#128266;</span>
+          <input type="range" class="vol-slider" id="volSlider" min="0" max="100" value="80" oninput="setVol(this.value)">
+        </div>
+      </div>
+
+      <div class="now-bar">
+        <div class="dot"></div>
+        <div class="info">
+          <div class="now-label">Сейчас играет</div>
+          <div class="now-title" id="nowTitle">Загрузка...</div>
+          <div class="now-ch" id="nowCh"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="list-col">
+      <div class="list-head">
+        <h2>&#127925; Треки</h2>
+        <span class="count" id="count">&mdash;</span>
+      </div>
+      <div class="tracks" id="tracklist">
+        <div class="ld"><div class="sp"></div>Загрузка...</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+var originalPlaylist = [];
+var playlist = [];
+var player = document.getElementById('player');
+var preloader = document.getElementById('preloader');
+var ready = false, curIdx = -1, muted = false, isShuffle = false;
+
+fetch('https://huggingface.co/datasets/Daddia/xuni-music/resolve/main/playlist.json')
+  .then(response => response.json())
+  .then(data => {
+    originalPlaylist = [...data];
+    playlist = [...data];
+    document.getElementById('count').textContent = playlist.length;
+    buildList();
+    ready = true;
+    player.volume = 0.8;
+    setupMediaSession();
+    
+    if(playlist.length > 0) {
+      curIdx = 0;
+      player.src = playlist[0].video_url;
+      sync();
+      preloadNextFile();
+    }
+    
+    setTimeout(function() {
+      var splash = document.getElementById('splash-screen');
+      if (splash) {
+        splash.classList.add('fade-out');
+        setTimeout(function() { splash.style.display = 'none'; }, 800);
+      }
+    }, 2500);
+  })
+  .catch(err => {
+    console.error("Ошибка загрузки плейлиста:", err);
+    var splash = document.getElementById('splash-screen');
+    if (splash) splash.style.display = 'none';
+  });
+
+player.addEventListener('timeupdate', updateProgress);
+player.addEventListener('ended', nextTrack);
+player.addEventListener('play', function() {
+    document.getElementById('playBtn').innerHTML = '&#10074;&#10074;'; 
+});
+player.addEventListener('pause', function() {
+    document.getElementById('playBtn').innerHTML = '&#9654;'; 
+});
+
+function toggleShuffle() {
+  if (!ready || playlist.length <= 1) return;
+  isShuffle = !isShuffle;
+  var btn = document.getElementById('shuffleBtn');
+  var currentItem = playlist[curIdx];
+
+  if (isShuffle) {
+    btn.classList.add('shuffle-active');
+    var shuffled = [...originalPlaylist].sort(() => Math.random() - 0.5);
+    shuffled = shuffled.filter(item => item.id !== currentItem.id);
+    shuffled.unshift(currentItem);
+    playlist = shuffled;
+    curIdx = 0;
+  } else {
+    btn.classList.remove('shuffle-active');
+    playlist = [...originalPlaylist];
+    curIdx = playlist.findIndex(item => item.id === currentItem.id);
+  }
+  
+  buildList();
+  sync();
+  preloadNextFile();
+}
+
+function preloadNextFile() {
+  if (!ready || playlist.length <= 1) return;
+  var nextIdx = (curIdx + 1) % playlist.length;
+  preloader.src = playlist[nextIdx].video_url;
+  preloader.load(); 
+}
+
+function setupMediaSession() {
+  if (!('mediaSession' in navigator)) return;
+  navigator.mediaSession.setActionHandler('play', function() { if (ready) player.play(); });
+  navigator.mediaSession.setActionHandler('pause', function() { if (ready) player.pause(); });
+  navigator.mediaSession.setActionHandler('previoustrack', function() { prevTrack(); });
+  navigator.mediaSession.setActionHandler('nexttrack', function() { nextTrack(); });
+}
+
+function updateMediaSession() {
+  if (!('mediaSession' in navigator) || curIdx < 0) return;
+  try {
+    var item = playlist[curIdx];
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: item.title,
+      artist: item.artist,
+      artwork: [{ src: item.cover_url, sizes: '500x500', type: 'image/png' }]
+    });
+  } catch(e) {}
+}
+
+function updateProgress() {
+  if (!ready) return;
+  var cur = player.currentTime || 0;
+  var dur = player.duration || 0;
+  var pct = dur > 0 ? (cur / dur * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('curTime').textContent = fmtTime(cur);
+  document.getElementById('durTime').textContent = fmtTime(dur);
+}
+
+function seek(e) {
+  if (!ready) return;
+  e.preventDefault();
+  var bar = document.getElementById('progressBar');
+  var rect = bar.getBoundingClientRect();
+  var x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+  var pct = Math.max(0, Math.min(1, x / rect.width));
+  var dur = player.duration || 0;
+  player.currentTime = pct * dur;
+  document.getElementById('progressFill').style.width = (pct * 100) + '%';
+}
+
+function fmtTime(s) {
+  if (isNaN(s)) return "0:00";
+  var m = Math.floor(s / 60);
+  var sec = Math.floor(s % 60);
+  return m + ':' + (sec < 10 ? '0' : '') + sec;
+}
+
+function setVol(v) {
+  if (!ready) return;
+  player.volume = parseInt(v) / 100;
+  muted = false;
+  document.querySelector('.vol-icon').innerHTML = v == 0 ? '&#128264;' : '&#128266;';
+}
+
+function toggleMute() {
+  if (!ready) return;
+  muted = !muted;
+  if (muted) { player.muted = true; document.querySelector('.vol-icon').innerHTML = '&#128264;'; }
+  else { player.muted = false; player.volume = parseInt(document.getElementById('volSlider').value) / 100; document.querySelector('.vol-icon').innerHTML = '&#128266;'; }
+}
+
+function togglePlay() {
+    if (!ready) return;
+    if (player.paused) { player.play(); } 
+    else { player.pause(); }
+}
+
+function sync() {
+  try {
+    var item = playlist[curIdx];
+    document.getElementById('nowTitle').textContent = item.title;
+    document.getElementById('nowCh').textContent = item.artist;
+    highlight();
+    updateTheme(item.cover_url);
+    updateMediaSession();
+  } catch(e) {}
+}
+
+function highlight() {
+  document.querySelectorAll('.trk').forEach(function(el, i) {
+    var isOn = i === curIdx;
+    el.classList.toggle('on', isOn);
+    if (!isOn) { el.style.background = ''; el.style.borderColor = ''; }
+    var n = el.querySelector('.trk-num');
+    if (n) n.innerHTML = isOn
+      ? '<span class="eq"><span></span><span></span><span></span></span>'
+      : (i + 1);
+  });
+  var active = document.getElementById('trk' + curIdx);
+  if (active) active.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function buildList() {
+  document.getElementById('tracklist').innerHTML = playlist.map(function(item, i) {
+    var dur = item.duration ? item.duration : '';
+    return '<div class="trk" id="trk' + i + '" onclick="go(' + i + ')">' +
+      '<div class="trk-num" id="nn' + i + '">' + (i + 1) + '</div>' +
+      '<div class="trk-body"><div class="trk-name">' + esc(item.title) + '</div><div class="trk-ch">' + esc(item.artist) + '</div></div>' +
+      '<div class="trk-dur">' + esc(dur) + '</div>' +
+      '</div>';
+  }).join('');
+}
+
+function go(idx) {
+  if (!ready || idx < 0 || idx >= playlist.length) return;
+  curIdx = idx;
+  player.src = playlist[idx].video_url;
+  player.play().catch(e => console.log("Play blocked by browser:", e));
+  sync();
+  preloadNextFile(); 
+}
+
+function prevTrack() {
+  if (!ready) return;
+  var prev = (curIdx - 1 + playlist.length) % playlist.length;
+  go(prev);
+}
+
+function nextTrack() {
+  if (!ready) return;
+  var next = (curIdx + 1) % playlist.length;
+  go(next);
+}
+
+function updateTheme(url) {
+  var img = new Image();
+  img.crossOrigin = 'anonymous'; 
+  img.onload = function() {
+    try {
+      var c = document.createElement('canvas');
+      c.width = 48; c.height = 27;
+      var ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0, 48, 27);
+      var data = ctx.getImageData(0, 0, 48, 27).data;
+      var rSum = 0, gSum = 0, bSum = 0, count = 0;
+      for (var p = 0; p < data.length; p += 16) {
+        rSum += data[p]; gSum += data[p+1]; bSum += data[p+2]; count++;
+      }
+      applyColor(Math.round(rSum/count), Math.round(gSum/count), Math.round(bSum/count));
+    } catch(e) { applyFallback(curIdx); }
+  };
+  img.onerror = function() { applyFallback(curIdx); };
+  img.src = url;
+}
+
+function applyFallback(idx) {
+  var h = (idx * 37 + 13) % 360;
+  applyColorFromHue(h, 50);
+}
+
+// Изменена функция темы — теперь переливается только фон страницы, плеер не меняет цвета
+function applyColor(r, g, b) {
+  var hsl = rgbToHsl(r, g, b);
+  applyColorFromHue(hsl[0], Math.max(hsl[1] * 1.8, 35));
+}
+
+function applyColorFromHue(hue, sat) {
+  document.getElementById('gradient').style.background =
+    'linear-gradient(135deg, hsl(' + hue + ',' + Math.min(sat, 45) + '%, 8%) 0%, hsl(' + ((hue+30)%360) + ',' + Math.min(sat, 40) + '%, 12%) 100%)';
+}
+
+function rgbToHsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  var max = Math.max(r, g, b), min = Math.min(r, g, b);
+  var h, s, l = (max + min) / 2;
+  if (max === min) { h = s = 0; } else {
+    var d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    if (max === r) h = ((g-b)/d + (g<b?6:0)) / 6;
+    else if (max === g) h = ((b-r)/d + 2) / 6;
+    else h = ((r-g)/d + 4) / 6;
+  }
+  return [Math.round(h*360), Math.round(s*100), Math.round(l*100)];
+}
+
+function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+</script>
+</body>
+</html>
